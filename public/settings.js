@@ -8,7 +8,8 @@ const BACK_GLYPH = "M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z
 const LABEL = { system: "System", light: "Light", dark: "Dark" };
 
 /** A starting point, not a limit: the field beside it takes any colour. */
-const SUGGESTED = ["#1a73e8", "#1e8e3e", "#8430ce", "#d93025", "#e8710a", "#00838f", "#c2185b", "#5f6368"];
+// The console's accent first, then its game tints and state colours.
+const SUGGESTED = ["#5747e0", "#17917a", "#c9701c", "#a8385a", "#176db6", "#1d7a35", "#b9321a", "#56626f"];
 
 document.getElementById("back").replaceChildren(icon(BACK_GLYPH));
 document.getElementById("back").setAttribute("aria-label", "Back to the status page");

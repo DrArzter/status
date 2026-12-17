@@ -6,12 +6,14 @@
  * function is a cheaper duplicate than a dependency.
  */
 
+// The console's surface and canvas in each theme (spawnpoint `tokens.css`).
 const GROUND = {
-  light: { surface: [255, 255, 255], canvas: [241, 241, 241], onCandidates: [[255, 255, 255], [31, 31, 31]], stateAlpha: 0.08 },
-  dark: { surface: [51, 51, 51], canvas: [34, 34, 34], onCandidates: [[34, 34, 34], [255, 255, 255]], stateAlpha: 0.14 },
+  light: { surface: [251, 250, 247], canvas: [239, 237, 232], onCandidates: [[255, 255, 255], [24, 23, 26]], stateAlpha: 0.1 },
+  dark: { surface: [36, 37, 46], canvas: [28, 29, 36], onCandidates: [[21, 18, 46], [255, 255, 255]], stateAlpha: 0.16 },
 };
 
-export const DEFAULT_ACCENT = "#1a73e8";
+// The console's own accent.
+export const DEFAULT_ACCENT = "#5747e0";
 const TEXT_CONTRAST = 4.5;
 const STORAGE_KEY = "status.accent";
 

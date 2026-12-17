@@ -85,12 +85,14 @@ function coverLabel(at, span) {
 }
 
 function paintStatus(target, state, detail) {
-  const icon = element("svg", { viewBox: "0 0 24 24", "aria-hidden": "true" });
-  icon.append(element("path", { d: GLYPH[state] }));
+  // The console's mark: a square drawn in the state's colour, the label beside it.
+  const mark = document.createElement("i");
+  mark.className = "dot";
+  mark.setAttribute("aria-hidden", "true");
   const label = document.createElement("span");
   label.textContent = detail ? `${LABEL[state]} · ${detail}` : LABEL[state];
   target.className = `status status-${state}`;
-  target.replaceChildren(icon, label);
+  target.replaceChildren(mark, label);
 }
 
 // A failure is a state with an explanation and a way out, never an empty box.
