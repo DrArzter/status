@@ -631,6 +631,7 @@ function paintBoard(payload) {
     else note.remove();
 
     paintStatus(row.querySelector(".status"), project.state, project.detail);
+    row.querySelector(".spark").setAttribute("aria-label", `${project.name}: median response time over the window`);
     const spark = drawSpark(row.querySelector(".spark"), project.buckets);
     const sparkPlot = row.querySelector(".plot");
     paintAxes(sparkPlot, spark.series, spark.peak, SPARK_HEIGHT, 16);
@@ -748,7 +749,7 @@ function paintRanges(payload) {
       const url = new URL(location.href);
       url.searchParams.set("range", name);
       history.replaceState(null, "", url);
-      load({ replace: true });
+      void load({ replace: true });
     });
     return tab;
   }));
@@ -811,11 +812,12 @@ paintThemeButton();
 // Armed before the first ask, so the 200 ms is counted from the page opening
 // rather than from whenever the fetch happened to start.
 const bootPublish = loadingCard(() => { document.getElementById("boot").hidden = false; });
-load();
+// `load` catches its own failures and paints them, so nothing is left to await.
+void load();
 
 // How many bars fit is a function of the width, so a resize is a repaint.
 new ResizeObserver(() => { if (painted !== null) paintStrip(painted); }).observe(document.getElementById("strip"));
 trackTip(document.getElementById("strip"));
 // Refreshed while somebody is looking, and not while nobody is.
-setInterval(() => { if (document.visibilityState === "visible") load(); }, 60000);
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") load(); });
+setInterval(() => { if (document.visibilityState === "visible") void load(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") void load(); });
